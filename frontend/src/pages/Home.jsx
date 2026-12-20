@@ -1,7 +1,14 @@
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import ApiStatus from "../components/ApiStatus";
+import { useAuth } from "../context/AuthContext";
 
 function Home() {
+  const { isAuthenticated, loading } = useAuth();
+
+  if (!loading && isAuthenticated) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
   return (
     <div className="container py-5">
       <div className="text-center mx-auto" style={{ maxWidth: "680px" }}>
