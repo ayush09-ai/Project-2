@@ -1,3 +1,34 @@
 body {
   background-color: #f5f6fa;
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #salary-slip,
+  #salary-slip * {
+    visibility: visible;
+  }
+
+  #salary-slip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  .modal,
+  .modal-dialog,
+  .modal-content,
+  .modal-body {
+    position: static !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+}
